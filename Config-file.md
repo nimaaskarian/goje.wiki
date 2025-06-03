@@ -1,0 +1,1 @@
+goje supports multiple formats of config files. `json`, `yaml`, `toml`, `env file`, and by default it looks inside `~/.config/goje/` (on unix) for a `config.toml`. but you can pass any kind of config format that [viper](https://github.com/spf13/viper) supports (some listed above) to it.
