@@ -31,4 +31,4 @@ input[type=checkbox]:checked {{
 ```
 
 save this to your pywal config directory (usually at `~/.config/wal/templates/`) under `goje.css` or something.
-then pass the argument (or config option) `--custom-css ~/.cache/wal/goje.css`. you can also send `SIGHUP` to goje to reload the config file and all the webgui clients (`pkill -HUP goje`). the custom css file is not cached (unlike other static files) so reloading without clear-cache can refresh it.
+then pass the argument (or config option) `--custom-css ~/.cache/wal/goje.css`. you can also send `SIGHUP` to goje to reload the config file and all the webgui clients (`pkill -HUP goje`). the custom css file is not cached (unlike other static files) so reloading without clear-cache can refresh it. the 404 page is cached, so first time loading the custom css you need to hard refresh.
