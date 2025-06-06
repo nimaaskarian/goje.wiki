@@ -2,6 +2,9 @@
 
 if you wanna integrate a responsive, event based goje module in dwmblocks, you can run a curl client that listens to the json timer stream.
 
+the example below uses the waffle bitmap icons (which i haven't found the source i've downloaded this from. i had this for years and i'm sure you nerds will figure it out), and looks something like this: 
+![dwmblocks goje](https://github.com/user-attachments/assets/03cc7481-d30f-4a89-8b23-1f809e54759f)
+
 ```bash
 while true; do
   curl -N localhost:7900/api/timer/stream 2> /dev/null | while read -r line; do 
