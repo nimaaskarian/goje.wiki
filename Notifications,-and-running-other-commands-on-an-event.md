@@ -4,7 +4,7 @@ you can use cli/config options `exec-end`, `exec-start` or `exec-pause` to suppl
 
 goje will pass the timer of that event as a json string as the first argument to that command.
 
-you can have the example below as a bash script saved, and pass its path to `exec-start`; and see the magic happening
+as an example, save the bashscript below on a file, and pass its path to `exec-start`; and see the magic happening
 ```bash
 mode=$(echo "$1" | jq ".Mode" --raw-output)
 
