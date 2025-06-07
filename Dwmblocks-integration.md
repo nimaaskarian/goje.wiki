@@ -1,6 +1,7 @@
 [dwmblocks](https://github.com/torrinfail/dwmblocks) is a daemon written in C which handles the dwm bar perfectly.
 
 if you wanna integrate a responsive, event based goje module in dwmblocks, you can run a curl client that listens to the json timer stream.
+you take a look at [environment variables](https://github.com/nimaaskarian/goje/wiki/Configuration-and-env-variables#environment-variables), and use the `$GOJE_HTTP_ADDRESS` variable instead of the hardcoded `localhost:7900`.
 
 the example below uses the waffle bitmap icons (which i haven't found the source i've downloaded this from. i had this for years and i'm sure you nerds will figure it out), and looks something like this:
 
