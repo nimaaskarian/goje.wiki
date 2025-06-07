@@ -11,7 +11,7 @@ then, we can rewrite the goje-client.sh from [dwmblock integration](https://gith
 ```bash
 while true; do
  while line="$(< ~/.config/goje/fifo)"; do 
-    readarray -t arr <<< "$(echo "${line:5}" | jq -r '.Duration, .Mode, .FinishedSessions, .Config.Sessions')"
+    readarray -t arr <<< "$(echo "$line" | jq -r '.Duration, .Mode, .FinishedSessions, .Config.Sessions')"
     duration=$((arr[0]/1000000000))
     if [ "$duration" -ge 3600 ]; then
       duration=$(date -d "@$duration" -u +%T)
