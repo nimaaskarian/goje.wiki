@@ -1,4 +1,5 @@
 `goje`'s tcp server listens to `localhost:7800` by default. this can be changed in the configuration, however code here assumes the default.
+i suggest you take a look at [environment variables](https://github.com/nimaaskarian/goje/wiki/Configuration-and-env-variables#environment-variables), and set and use the `$GOJE_TCP_ADDRESS` variable for a more persistent configuration.
 
 the tcp does all things you may need to control your timer. its even more robust than the webgui (you can't seek to a time on webgui, you can using the tcp daemon). its commands are clear and self-explanatory.
 
