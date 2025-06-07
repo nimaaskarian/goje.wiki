@@ -1,0 +1,44 @@
+you can use `--fifo` cli argument (and the [config, or env var as well](https://github.com/nimaaskarian/goje/wiki/Configuration-and-env-variables)) to pass the path to a fifo to goje.
+
+an example would be like this:
+
+```bash
+goje --fifo ~/.config/goje/fifo
+```
+
+then, we can rewrite the goje-client.sh from [dwmblock integration](https://github.com/nimaaskarian/goje/wiki/Dwmblocks-integration) like so:
+
+```bash
+while true; do
+ while line="$(< ~/.config/goje/fifo)"; do 
+    readarray -t arr <<< "$(echo "${line:5}" | jq -r '.Duration, .Mode, .FinishedSessions, .Config.Sessions')"
+    duration=$((arr[0]/1000000000))
+    if [ "$duration" -ge 3600 ]; then
+      duration=$(date -d "@$duration" -u +%T)
+    else
+      duration=$(date -d "@$duration" -u +%M:%S)
+    fi
+    case "${arr[1]}" in
+      0)
+        mode=
+        ;;
+      1)
+        mode=
+        ;;
+      2)
+        mode=
+        ;;
+    esac
+    echo "$mode $duration  ${arr[2]}/${arr[3]}" > /tmp/goje_output
+    pkill -35 dwmblocks
+  done
+  echo > /tmp/goje_output
+  pkill -35 dwmblocks
+  while ! pkill -0 goje; do
+    sleep 1s
+  done
+done
+```
+this should be much more resource efficient than the json stream approach used in the dwmblocks. 
+
+i also suggest you use the `$GOJE_FIFO` variable instead, so you can have a persistent fifo path across the script and goje.
