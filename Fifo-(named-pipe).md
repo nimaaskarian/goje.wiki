@@ -1,6 +1,6 @@
 you can use `--fifo` cli argument (or the [config, or env var](https://github.com/nimaaskarian/goje/wiki/Configuration-and-env-variables)) to pass the path to a fifo to goje. goje would initialize this file as a fifo, and write the timer's json to it on all the timer events. 
 
-however on Windows, this option is treated as a normal file (as we have no fifos on Windows). goje would just write on it without initializing it as a fifo.
+however on Windows, this option is treated as a normal file (as we have no fifos on Windows, and i don't wanna deal with windows named pipes for now). goje would just write on it without initializing it as a fifo.
 
 an example would be like this:
 
