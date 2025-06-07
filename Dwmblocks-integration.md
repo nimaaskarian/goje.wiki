@@ -44,7 +44,9 @@ while true; do
   done
 done
 ```
-this is a bash script that runs a curl client to goje's stream, and writes the output to `/tmp/goje_output`, also sending `dwmblock` a 35 signal on write.
+this is a bash script that runs a curl client to goje's stream, and writes the output to `/tmp/goje_output`, also sending `dwmblock` a 35 signal on write. 
+
+if you look for a more resource friendly approach, i suggest you take a look at [fifos](https://github.com/nimaaskarian/goje/wiki/Fifos-(named-pipes)).
 
 in your `blocks.h` then, you can add the block below.
 
