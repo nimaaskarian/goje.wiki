@@ -1,4 +1,4 @@
-you can use `--fifo` cli argument (and the [config, or env var as well](https://github.com/nimaaskarian/goje/wiki/Configuration-and-env-variables)) to pass the path to a fifo to goje. however on Windows, this option is treated as a normal file. goje would just write on it as it normally would.
+you can use `--fifo` cli argument (or the [config, or env var](https://github.com/nimaaskarian/goje/wiki/Configuration-and-env-variables)) to pass the path to a fifo to goje. however on Windows, this option is treated as a normal file. goje would just write on it as it normally would.
 
 an example would be like this:
 
