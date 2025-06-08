@@ -36,7 +36,7 @@ while true; do
   done
   echo > /tmp/goje_output
   pkill -35 dwmblocks
-  while ! pkill -0 goje; do
+  while ! [ -p ~/.config/goje/fifo ]; do
     sleep 1s
   done
 done
