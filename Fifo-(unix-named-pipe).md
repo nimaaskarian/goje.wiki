@@ -12,7 +12,7 @@ then, we can rewrite the goje-client.sh from [dwmblock integration](https://gith
 
 ```bash
 while true; do
- while line="$(< ~/.config/goje/fifo)"; do 
+  while read -t 2 -r line <> ~/.config/goje/fifo; do 
     readarray -t arr <<< "$(echo "$line" | jq -r '.Duration, .Mode, .FinishedSessions, .Config.Sessions')"
     duration=$((arr[0]/1000000000))
     if [ "$duration" -ge 3600 ]; then
@@ -34,11 +34,13 @@ while true; do
     echo "$mode $duration  ${arr[2]}/${arr[3]}" > /tmp/goje_output
     pkill -35 dwmblocks
   done
-  echo > /tmp/goje_output
-  pkill -35 dwmblocks
-  while ! [ -p ~/.config/goje/fifo ]; do
-    sleep 1s
-  done
+  if ! pkill -0 goje; then
+    echo > /tmp/goje_output
+    pkill -35 dwmblocks
+    while ! pkill -0 goje; do
+      sleep 1
+    done
+  fi
 done
 ```
 this should be much more resource efficient than the json stream approach used in the dwmblocks. 
