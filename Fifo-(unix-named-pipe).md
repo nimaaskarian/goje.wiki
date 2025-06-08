@@ -11,8 +11,9 @@ goje --fifo ~/.config/goje/fifo
 then, we can rewrite the goje-client.sh from [dwmblock integration](https://github.com/nimaaskarian/goje/wiki/Dwmblocks-integration) like so:
 
 ```bash
+GOJE_FIFO=~/.config/goje/fifo
 while true; do
-  while read -t 2 -r line <> ~/.config/goje/fifo; do 
+  while read -t 2 -r line <> $GOJE_FIFO; do 
     readarray -t arr <<< "$(echo "$line" | jq -r '.Duration, .Mode, .FinishedSessions, .Config.Sessions')"
     duration=$((arr[0]/1000000000))
     if [ "$duration" -ge 3600 ]; then
@@ -34,10 +35,10 @@ while true; do
     echo "$mode $duration  ${arr[2]}/${arr[3]}" > /tmp/goje_output
     pkill -35 dwmblocks
   done
-  if ! pkill -0 goje; then
+  if ! [ -e $GOJE_FIFO ]; then
     echo > /tmp/goje_output
     pkill -35 dwmblocks
-    while ! pkill -0 goje; do
+    while ! [ -e $GOJE_FIFO ]; do
       sleep 1
     done
   fi
