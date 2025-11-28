@@ -49,6 +49,6 @@ while true; do
   exec 3<&-
 done
 ```
-this should be much more resource efficient than the json stream approach used in the dwmblocks. 
+this should be much more resource efficient than the json stream approach used in the [dwmblocks integration](https://github.com/nimaaskarian/goje/wiki/Dwmblocks-integration).  
 
 i also suggest you use a global `$GOJE_FIFO` variable defined in your `profile` files (`~/.profile`, `/etc/profile.d/*`) instead, so you can have a persistent fifo path across the script and goje.
